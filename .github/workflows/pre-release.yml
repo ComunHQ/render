@@ -6,6 +6,10 @@ on:
     branches:
       - "main"
 
+concurrency:
+  group: pre-release
+  cancel-in-progress: false
+
 jobs:
   pre-release:
     name: "Pre Release"

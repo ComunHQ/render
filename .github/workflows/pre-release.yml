@@ -6,16 +6,22 @@ on:
     branches:
       - "main"
 
+concurrency:
+  group: pre-release
+  cancel-in-progress: false
+
 jobs:
   pre-release:
     name: "Pre Release"
     runs-on: "ubuntu-latest"
+    permissions:
+      contents: write
 
     steps:
       - name: Setup actions
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
 
-      - uses: actions/setup-go@v4
+      - uses: actions/setup-go@v4.3.0
         with:
           go-version: 1.21.3
 
@@ -25,11 +31,23 @@ jobs:
           GOOS=linux GOARCH=amd64 go build -o bin/render-amd64-linux main.go
           GOOS=linux GOARCH=arm64 go build -o bin/render-arm64-linux main.go
 
-      - uses: "marvinpinto/action-automatic-releases@latest"
+      - name: Move the rolling release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag_count="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/latest" \
+            --jq '[.[] | select(.ref == "refs/tags/latest")] | length')"
+          if [[ "$tag_count" == 0 ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/latest -f sha="$GITHUB_SHA"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs/tags/latest" \
+              --method PATCH -f sha="$GITHUB_SHA" -F force=true
+          fi
+
+      - uses: softprops/action-gh-release@v3.0.5
         with:
-          repo_token: "${{ secrets.GITHUB_TOKEN }}"
-          automatic_release_tag: "latest"
+          tag_name: latest
+          name: Development Build
           prerelease: true
-          title: "Development Build"
-          files: |
-            bin/
+          generate_release_notes: true
+          files: bin/*

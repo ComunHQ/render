@@ -10,6 +10,9 @@ concurrency:
   group: pre-release
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   pre-release:
     name: "Pre Release"

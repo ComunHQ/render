@@ -4,6 +4,9 @@ name: "verify-example"
 on:
   push: {}
 
+permissions:
+  contents: read
+
 jobs:
   verify-example:
     name: "Verify Example"

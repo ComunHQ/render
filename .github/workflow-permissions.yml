@@ -1,0 +1,4 @@
+pre-release.yml:pre-release:
+  contents: write
+tagged-release.yml:tagged-release:
+  contents: write

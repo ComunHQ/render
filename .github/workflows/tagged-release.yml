@@ -12,7 +12,7 @@ permissions:
 jobs:
   tagged-release:
     name: "Tagged Release"
-    runs-on: github-hosted-public-2-core
+    runs-on: ${{ vars.RUNNER_PUBLIC }}
     permissions:
       contents: write
 

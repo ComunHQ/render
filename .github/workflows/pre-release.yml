@@ -16,7 +16,7 @@ permissions:
 jobs:
   pre-release:
     name: "Pre Release"
-    runs-on: github-hosted-public-2-core
+    runs-on: ${{ vars.RUNNER_PUBLIC }}
     permissions:
       contents: write
 

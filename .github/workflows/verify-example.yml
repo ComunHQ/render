@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify-example:
     name: "Verify Example"
-    runs-on: github-hosted-public-2-core
+    runs-on: ${{ vars.RUNNER_PUBLIC }}
 
     steps:
       - name: Setup actions

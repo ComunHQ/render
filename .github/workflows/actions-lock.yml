@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify:
     name: Verify actions lockfile
-    runs-on: ${{ vars.CI_RUNNER || 'github-hosted-4-core' }}
+    runs-on: github-hosted-public-2-core
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4.4.0

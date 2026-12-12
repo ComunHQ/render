@@ -16,7 +16,7 @@ permissions:
 jobs:
   pre-release:
     name: "Pre Release"
-    runs-on: ${{ vars.CI_RUNNER || 'github-hosted-4-core' }}
+    runs-on: github-hosted-public-2-core
     permissions:
       contents: write
 

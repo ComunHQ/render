@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify-example:
     name: "Verify Example"
-    runs-on: "ubuntu-latest"
+    runs-on: ${{ vars.RUNNER_PUBLIC }}
 
     steps:
       - name: Setup actions

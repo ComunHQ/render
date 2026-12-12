@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify-example:
     name: "Verify Example"
-    runs-on: "ubuntu-latest"
+    runs-on: ${{ vars.CI_RUNNER || 'github-hosted-4-core' }}
 
     steps:
       - name: Setup actions
